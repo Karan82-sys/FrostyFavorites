@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosty Favourites - Home</title>
+    <link rel="stylesheet" href="../CSs/inddex.css">
+    
+</head>
+<body>
+    <header>
+        <div class="logo">Frosty Favourites</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order-online.html">Order Online</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="banner">
+            <h1>Welcome to Frosty Favourites</h1><br>
+            <p>Where Every Bite is a Delight!</p>
+        </section>
+        <section class="featured-products">
+            <h2>Featured Products</h2>
+            <div class="slider-container">
+                <button class="slider-btn left-btn">&#10094;</button> <!-- Left arrow button -->
+                <div class="product-container">
+                    <div class="product-item">
+                        <img src="../Pics/the+best+chocolate+cake5.jpg" alt="Cake 1">
+                        <p>Delicious Chocolate Cake</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/Strawberry-Tartlets-feature.jpg" alt="Pastry 1">
+                        <p>Strawberry Pastry</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/Blueberry-Danish-37-1-735x735.webp" alt="Cupcake 1">
+                        <p>Vanilla Cupcake</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/Chef's Special Dessert.jpeg" alt="Cheesecake 1">
+                        <p>Classic Cheesecake</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/cropped-Basic-Vanilla-Cake-Recipe-Web-Story.jpg" alt="Macarons">
+                        <p>Assorted Macarons</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/c187e8189b05913e868e0275bbc7575b - Copy.jpg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/chocolate-cake-3.jpg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/Oatmeal Raisin Cookie.jpeg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/OIP (2).jpeg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/Chef's Special Dessert.jpeg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <div class="product-item">
+                        <img src="../Pics/cccke.jpg" alt="Fruit Tart">
+                        <p>Fruit Tart</p>
+                    </div>
+                    <!-- Add more products as needed -->
+                </div>
+                <button class="slider-btn right-btn">&#10095;</button> <!-- Right arrow button -->
+            </div>
+        </section>
+        
+        
+        <section class="special-offers">
+            <h2>Special Offers</h2>
+            <div class="offer-item">
+                <h3>Summer Sale</h3>
+                <p>Get 20% off on all cakes! Use code SUMMER20 at checkout. Offer valid until July 31.</p>
+            </div>
+            <div class="offer-item">
+                <h3>Buy One Get One Free</h3>
+                <p>Buy any dozen cupcakes and get another dozen free! Offer valid on weekdays only.</p>
+            </div>
+            <div class="offer-item">
+                <h3>Free Delivery</h3>
+                <p>Enjoy free delivery on orders over $50. No code needed. Offer valid for a limited time.</p>
+            </div>
+        </section>
+       
+    </main>
+    <footer>
+        <p>&copy; 2024 Frosty Favourites. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://www.instagram.com" class="fab fa-instagram"></a>
+            <a href="https://www.twitter.com" class="fab fa-twitter"></a>
+            <a href="https://www.facebook.com" class="fab fa-facebook"></a>
+        </div>
+    </footer>
+   <script>// Add this script in a <script> tag at the end of the body or in a separate JS file
+
+    // Function to check if an element is in the viewport
+    function isInViewport(element) {
+        const rect = element.getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+    }
+    
+    // Function to add active class to offers in view
+    function handleScroll() {
+        const offers = document.querySelectorAll('.offer-item');
+        offers.forEach(offer => {
+            if (isInViewport(offer)) {
+                offer.classList.add('active');
+            }
+        });
+    }
+    
+    // Listen for scroll events
+    window.addEventListener('scroll', handleScroll);
+    
+    // Trigger animation for elements already in view
+    window.addEventListener('load', handleScroll);
+    document.addEventListener("DOMContentLoaded", function() {
+    const sliderContainer = document.querySelector('.product-container');
+    const sliderBtns = document.querySelectorAll('.slider-btn');
+    const scrollStep = 220; // Adjust this value to control how much the slider scrolls with each click
+
+    sliderBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (e.target.classList.contains('right-btn')) {
+                sliderContainer.scrollBy({ left: scrollStep, behavior: 'smooth' });
+            } else {
+                sliderContainer.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+            }
+        });
+    });
+});
+
+    </script>
+</body>
+</html>

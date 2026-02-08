@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosty Favourites - Contact Us</title>
+    <link rel="stylesheet" href="../CSS/contactus.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Frosty Favourites</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order-online.html">Order Online</a></li>
+                <li><a href="contactus.html" class="active">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-info">
+            <div class="shadowtext"></div><h1 style="color: aliceblue;font-size: 30PX;">Contact Us</h1>
+            <p style="
+            color: aliceblue;font-size: 30PX;">If you have any questions or would like to know more about our delicious offerings, feel free to reach out!</p></div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Our Location</h3>
+                    <p>123 Bakery Lane, Sweet City</p>
+                </div>
+                <div class="info-item">
+                    <h3>Call Us</h3>
+                    <p>+1 234 567 890</p>
+                </div>
+                <div class="info-item">
+                    <h3>Email Us</h3>
+                    <p>info@frostyfavourites.com</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-form">
+            <h2>Get in Touch</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+            <div id="formFeedback" class="hidden">Thank you for your message!</div>
+        </section>
+
+        <section class="find-us">
+            <h2 style="font-size: 30px;
+            color: aliceblue;text-align: center;">Find Us Here</h2>
+            <div class="map-container">
+                <!-- Replace the src URL with your Google Maps embed URL -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3169.060585145824!2d-122.08424948469246!3d37.42206577982396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fba0332a7fb5d%3A0x58c5e89f4a2768f4!2sGoogleplex!5e0!3m2!1sen!2sus!4v1606367321215!5m2!1sen!2sus" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Frosty Favourites. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://www.instagram.com" class="fab fa-instagram"></a>
+            <a href="https://www.twitter.com" class="fab fa-twitter"></a>
+            <a href="https://www.facebook.com" class="fab fa-facebook"></a>
+        </div>
+    </footer>
+
+    <script>document.addEventListener("DOMContentLoaded", function () {
+        const contactForm = document.getElementById("contactForm");
+        const formFeedback = document.getElementById("formFeedback");
+    
+        contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+    
+            if (name && email && message) {
+                // Simulate form submission success
+                formFeedback.textContent = "Thank you for your message!";
+                formFeedback.classList.remove("hidden");
+                formFeedback.style.display = "block";
+    
+                // Clear the form
+                contactForm.reset();
+    
+                // Hide feedback after 3 seconds
+                setTimeout(() => {
+                    formFeedback.style.display = "none";
+                }, 3000);
+            } else {
+                formFeedback.textContent = "Please fill out all fields.";
+                formFeedback.classList.remove("hidden");
+                formFeedback.style.display = "block";
+    
+                // Hide feedback after 3 seconds
+                setTimeout(() => {
+                    formFeedback.style.display = "none";
+                }, 3000);
+            }
+        });
+    });
+   
+document.addEventListener('DOMContentLoaded', function () {
+    const mapSection = document.querySelector('.find-us');
+    const mapIframe = document.querySelector('.map-container iframe');
+
+    // Add a fade-in effect when the map section is scrolled into view
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.left >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+            rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+    }
+
+    function checkMapVisibility() {
+        if (isElementInViewport(mapSection)) {
+            mapIframe.style.opacity = '1';
+            mapIframe.style.transform = 'translateY(0)';
+        }
+    }
+
+    // Initial check on load
+    checkMapVisibility();
+
+    // Add event listener for scroll
+    window.addEventListener('scroll', checkMapVisibility);
+});
+
+
+    </script>
+</body>
+</html>

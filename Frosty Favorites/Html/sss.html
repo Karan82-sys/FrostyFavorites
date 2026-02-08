@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosty Favourites - About Us</title>
+    <link rel="stylesheet" href="../CSs/aboutus.cs">
+</head>
+<body>
+    <header>
+        <div class="logo">Frosty Favourites</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html" class="active">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order-online.html">Order Online</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-us">
+            <h1>About Us</h1>
+            <p>Welcome to Frosty Favourites! We are a passionate team dedicated to bringing you the finest baked goods. Our journey began with a love for baking and a commitment to quality, using only the freshest ingredients to create mouthwatering treats that bring joy to every occasion.</p>
+            
+            <h2>Our Story</h2>
+            <p>Established in 2024, Frosty Favourites started as a small bakery with a big dream. Over the years, we have grown into a beloved destination for cake enthusiasts and pastry lovers alike. Our mission is to craft delightful desserts that not only taste exquisite but also create lasting memories for our customers.</p>
+
+            <h2>Our Mission & Values</h2>
+            <div class="mission-values">
+                <p>At Frosty Favourites, our mission is to bring joy and sweetness to every occasion. We believe in:</p>
+                <ul>
+                    <li>Using high-quality, fresh ingredients.</li>
+                    <li>Creating innovative and delicious recipes.</li>
+                    <li>Delivering exceptional customer service.</li>
+                    <li>Contributing positively to our community.</li>
+                </ul>
+            </div>
+            
+            <h2>Meet Our Team</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <img src="../Pics/alifazal.jpg" alt="Jane Doe">
+                    <h3>Jane Doe</h3>
+                    <p>Head Baker & Founder</p>
+                    <div class="bio">
+                        <p>Jane is the heart and soul of Frosty Favourites, with over 15 years of experience in baking. Her passion for creating delicious treats inspired the foundation of the bakery.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../Pics/Vikrant-Massey-1-1.jpg" alt="John Smith">
+                    <h3>John Smith</h3>
+                    <p>Pastry Chef</p>
+                    <div class="bio">
+                        <p>John is a master pastry chef who specializes in crafting exquisite desserts. His creativity and dedication to perfection make every bite unforgettable.</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../Pics/shweta-tripathi-sharma-1405938.jpg" alt="Emily Johnson">
+                    <h3>Emily Johnson</h3>
+                    <p>Decorator</p>
+                    <div class="bio">
+                        <p>Emily is the artistic force behind our beautifully decorated cakes and pastries. Her attention to detail ensures every creation is a work of art.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Frosty Favourites. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://www.instagram.com" class="fab fa-instagram"></a>
+            <a href="https://www.twitter.com" class="fab fa-twitter"></a>
+            <a href="https://www.facebook.com" class="fab fa-facebook"></a>
+        </div>
+    </footer>
+    <script>
+        // Function to check if an element is in the viewport
+function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+    );
+}
+
+// Function to handle the scroll event and add animations
+function handleScroll() {
+    const aboutUsSection = document.querySelector('.about-us');
+    if (isInViewport(aboutUsSection)) {
+        aboutUsSection.classList.add('revealed');
+    }
+}
+
+// Function to add hover effects to team members
+function addHoverEffect() {
+    const teamMembers = document.querySelectorAll('.team-member');
+    teamMembers.forEach(member => {
+        member.addEventListener('mouseenter', () => {
+            member.classList.add('hovered');
+        });
+
+        member.addEventListener('mouseleave', () => {
+            member.classList.remove('hovered');
+        });
+    });
+}
+
+// Function to handle bio toggle on team member click
+function toggleBio() {
+    const teamMembers = document.querySelectorAll('.team-member');
+    teamMembers.forEach(member => {
+        member.addEventListener('click', () => {
+            const bio = member.querySelector('.bio');
+            bio.classList.toggle('expanded');
+        });
+    });
+}
+
+// Event listeners
+window.addEventListener('scroll', handleScroll);
+window.addEventListener('load', () => {
+    handleScroll();
+    addHoverEffect();
+    toggleBio();
+});
+
+    </script>
+</body>
+</html>

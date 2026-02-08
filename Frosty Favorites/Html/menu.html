@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frosty Favourites - Menu</title>
+    <link rel="stylesheet" href="../CSS/menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+</head>
+<body>
+    <header>
+        <div class="logo">Frosty Favourites</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order-online.html">Order Online</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <img src="../Pics/backgrounf1.jpg" alt="Bakery Banner">
+            <div class="hero-text">
+                <h1>Our Delicious Menu</h1>
+                <p>Discover our wide range of baked delights!</p>
+            </div>
+        </section>
+        <section class="menu-categories">
+            <div class="category" data-category="cakes">
+                <h2>Cakes</h2>
+                <button class="toggle-btn" data-category="cakes"><i class="fas fa-chevron-down"></i></button>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="../Pics/cropped-Basic-Vanilla-Cake-Recipe-Web-Story.jpg" alt="Chocolate Cake">
+                        <h3>Chocolate Cake</h3>
+                        <p class="price">$20.00</p>
+                        <p>Rich and moist chocolate cake with a creamy frosting.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="../Pics/Nitra_Chocolate_cake_crop.webp" alt="Vanilla Cake">
+                        <h3>Vanilla Cake</h3>
+                        <p class="price">$18.00</p>
+                        <p>Classic vanilla cake with buttercream frosting.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category" data-category="pastries">
+                <h2>Pastries</h2>
+                <button class="toggle-btn" data-category="pastries"><i class="fas fa-chevron-down"></i></button>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="../Pics/Chocolate Croissant 1_edited-967x668.jpg" alt="Croissant">
+                        <h3>Croissant</h3>
+                        <p class="price">$3.00</p>
+                        <p>Flaky and buttery croissant fresh from the oven.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="../Pics/Basic sourdough.jpeg" alt="Fruit Tart">
+                        <h3>Fruit Tart</h3>
+                        <p class="price">$5.00</p>
+                        <p>Delicious tart filled with custard and topped with fresh fruit.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category" data-category="cupcakes">
+                <h2>Cupcakes</h2>
+                <button class="toggle-btn" data-category="cupcakes"><i class="fas fa-chevron-down"></i></button>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="../Pics/cropped-Basic-Vanilla-Cake-Recipe-Web-Story.jpg" alt="Vanilla Cupcake">
+                        <h3>Vanilla Cupcake</h3>
+                        <p class="price">$2.50</p>
+                        <p>Fluffy vanilla cupcake with rainbow sprinkles.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="../Pics/chocolate-cake-3.jpg" alt="Chocolate Cupcake">
+                        <h3>Chocolate Cupcake</h3>
+                        <p class="price">$2.50</p>
+                        <p>Rich chocolate cupcake with a dollop of ganache.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category" data-category="cookies">
+                <h2>Cookies</h2>
+                <button class="toggle-btn" data-category="cookies"><i class="fas fa-chevron-down"></i></button>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <img src="../Pics/Chocolate Croissant 1_edited-967x668.jpg" alt="Chocolate Chip Cookie">
+                        <h3>Chocolate Chip Cookie</h3>
+                        <p class="price">$1.50</p>
+                        <p>Crispy on the edges, chewy in the middle with loads of chocolate chips.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="../Pics//Oatmeal Raisin Cookie.jpeg" alt="Oatmeal Raisin Cookie">
+                        <h3>Oatmeal Raisin Cookie</h3>
+                        <p class="price">$1.50</p>
+                        <p>Delightful cookie with oats and juicy raisins.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more categories as needed -->
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Frosty Favourites. All rights reserved.</p>
+        <div class="social-media">
+            <a href="https://www.instagram.com" class="fab fa-instagram"></i></a>
+            <a href="https://www.twitter.com" class="fab fa-twitter"></a>
+            <a href="https://www.facebook.com" class="fab fa-facebook"></a>
+        </div>
+    </footer>
+    <script>document.addEventListener('DOMContentLoaded', function() {
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+    
+        toggleButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const category = this.dataset.category;
+                const menuItems = document.querySelector(`.category[data-category="${category}"] .menu-items`);
+                const isActive = menuItems.classList.contains('active');
+    
+                // Close all other open categories
+                document.querySelectorAll('.menu-items.active').forEach(item => {
+                    item.classList.remove('active');
+                    item.previousElementSibling.classList.remove('active');
+                });
+    
+                // Toggle current category
+                if (!isActive) {
+                    menuItems.classList.add('active');
+                    this.classList.add('active');
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>
